@@ -10,6 +10,7 @@ import {
   SignedOut,
   UserButton,
 } from "@clerk/nextjs";
+import { Toaster } from "@/components/ui/sonner";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -40,12 +41,13 @@ export default function RootLayout({
         },
       }}
     >
-      <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+      <html lang="en" suppressHydrationWarning={true}>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <AppProvider>{children}</AppProvider>
         </body>
+        <Toaster richColors />
       </html>
     </ClerkProvider>
   );

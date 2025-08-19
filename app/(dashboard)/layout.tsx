@@ -13,7 +13,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
         <header className="flex items-center justify-between px-6 py-4 h-[50px] container border-separate border-b-[1px] bg-background">
 
           <BreadcrumbHeader />
-          <div className="gap-1 flex items-center">
+          <div className="gap-2 flex items-center">
             <ModeToggle/>
             <SignedIn>
               <UserButton />
@@ -22,7 +22,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
         </header>
         <Separator />
         <div className="overflow-auto">
-          <div className="flex-1 container py-4 text-accent-foreground">
+          <div className="flex-1 container py-4 px-4 text-accent-foreground">
             {children}
           </div>
         </div>
