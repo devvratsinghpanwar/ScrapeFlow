@@ -24,11 +24,12 @@ const ExecuteBtn = ({ workflowId }: { workflowId: string }) => {
     )
     return (
         <Button variant={"outline"} className='flex items-center gap-2'
-            disabled={mutation.isPending}
+            //disabled={mutation.isPending}
             onClick={() => {
                 const plan = generate()
                 if (!plan) return
                 mutation.mutate({ workflowId: workflowId, flowDefinition: JSON.stringify(toObject()) })
+                console.log(plan);
             }}>
             <PlayIcon size={16} className='stroke-orange-500' />
             Execute

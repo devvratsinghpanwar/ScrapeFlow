@@ -4,7 +4,8 @@ import { AppNode } from "./appNodes";
 
 export enum WorkflowStatus {
     DRAFT = "DRAFT",
-    PUBLISHED = "PUBLISHED"
+    PUBLISHED = "PUBLISHED",
+    ARCHIVED = "ARCHIVED"
 }
 
 export type WorkflowTask = {

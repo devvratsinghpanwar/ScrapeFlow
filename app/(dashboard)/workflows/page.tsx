@@ -7,7 +7,6 @@ import { AlertCircle, InboxIcon } from "lucide-react";
 import React, { Suspense } from "react";
 import CreateWorkflowDialog from './_components/CreateWorkflowDialog'
 import WorkflowCard from "./_components/WorkflowCard";
-//import WorkflowCard from './_components/WorkflowCard'
 
 const page = () => {
   return (
@@ -64,7 +63,7 @@ async function UserWorkflows() {
             Click the button below to create your first workflow
           </p>
         </div>
-        {/*<CreateWorkflowDialog triggerText="Create your first workflow" />*/}
+        <CreateWorkflowDialog triggerText="Create your first workflow" />
       </div>
     );
   }

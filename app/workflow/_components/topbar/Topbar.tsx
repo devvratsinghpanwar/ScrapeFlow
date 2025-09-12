@@ -5,7 +5,7 @@ import { ChevronLeftIcon } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import React from 'react'
 import SaveBtn from './SaveBtn'
-// import ExecuteBtn from './ExecuteBtn'
+import ExecuteBtn from './ExecuteBtn'
 // import NavigationTabs from './NavigationTabs'
 // import PublishBtn from './PublishBtn'
 // import UnPublishBtn from './UnPublishedBtn'
@@ -41,24 +41,17 @@ const Topbar = ({ title, subTitle, workflowId, hideButtons = false, isPublished 
             </div>
             {/* <NavigationTabs workflowId={workflowId} /> */}
             <div className='flex gap-1 flex-1 justify-end'>
-                <SaveBtn workflowId={workflowId} />
-                {/* {
+                {/* <SaveBtn workflowId={workflowId} /> */}
+                {
                     hideButtons === false && (
                         <>
+                            <SaveBtn workflowId={workflowId} />
                             <ExecuteBtn workflowId={workflowId} />
-                            {
-                                isPublished && <UnPublishBtn workflowId={workflowId} />
-                            }
-                            {
-                                !isPublished && <>
-                                    <SaveBtn workflowId={workflowId} />
-                                    <PublishBtn workflowId={workflowId} />
-                                </>
-                            }
+                            
 
                         </>
                     )
-                } */}
+                }
             </div>
         </header>
     )

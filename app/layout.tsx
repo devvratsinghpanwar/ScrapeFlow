@@ -47,7 +47,6 @@ export default function RootLayout({
         >
           <AppProvider>{children}</AppProvider>
         </body>
-        <Toaster richColors />
       </html>
     </ClerkProvider>
   );

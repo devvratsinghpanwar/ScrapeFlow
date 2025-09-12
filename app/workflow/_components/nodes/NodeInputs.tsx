@@ -1,36 +1,52 @@
-import { cn } from '@/lib/utils'
-import { TaskParam } from '@/types/task'
-import { Handle, Position, useEdges } from '@xyflow/react'
-import React, { ReactNode } from 'react'
-import NodeParamField from './NodeParamField'
-import { ColorForHandle } from './Common'
-// import useFlowValidation from '@/components/hooks/useFlowValidation'
+import { cn } from "@/lib/utils";
+import { TaskParam } from "@/types/task";
+import { Handle, Position, useEdges } from "@xyflow/react";
+import React, { ReactNode } from "react";
+import NodeParamField from "./NodeParamField";
+import { ColorForHandle } from "./Common";
+import useFlowValidation from '@/components/hooks/useFlowValidation'
 
 const NodeInputs = ({ children }: { children: ReactNode }) => {
-    return (
-        <div className='flex flex-col divide-y gap-2'>{children}</div>
-    )
-}
+  return <div className="flex flex-col divide-y gap-2">{children}</div>;
+};
 
-export default NodeInputs
+export default NodeInputs;
 
-export const NodeInput = ({ input, nodeId }: { input: TaskParam, nodeId: string }) => {
-    //const { invalidInputs } = useFlowValidation()
-    const edges = useEdges()
-    const isConnected = edges.some(edge => edge.target === nodeId && edge.targetHandle === input.name)
+export const NodeInput = ({
+  input,
+  nodeId,
+}: {
+  input: TaskParam;
+  nodeId: string;
+}) => {
+  const { invalidInputs } = useFlowValidation()
+  const edges = useEdges();
+  const isConnected = edges.some(
+    (edge) => edge.target === nodeId && edge.targetHandle === input.name
+  );
 
-    //const hasErrors = invalidInputs.find(input => input.nodeId === nodeId)?.inputs.find((invalidInputs) => invalidInputs === input.name)
-    return (
-        <div className={cn("flex justify-start relative p-3 bg-secondary w-full",
-        //     hasErrors && "bg-destructive/30"
-         )}>
-            {/* <pre>{JSON.stringify(input, null, 2)}</pre> */}
-            <NodeParamField param={input} nodeId={nodeId} disabled={isConnected} />
-            {
-                !input.hideHandle && <Handle id={input.name} isConnectable={!isConnected} type='target' position={Position.Left} className={cn("!bg-muted-foreground !border-2 !border-background !-left-2 !w-3 !h-3",
-                    ColorForHandle[input.type]
-                )} />
-            }
-        </div>
-    )
-}
+  const hasErrors = invalidInputs.find(input => input.nodeId === nodeId)?.inputs.find((invalidInputs) => invalidInputs === input.name)
+  return (
+    <div
+      className={cn(
+        "flex justify-start relative p-3 bg-secondary w-full",
+        hasErrors && "bg-destructive/30"
+      )}
+    >
+      {/* <pre>{JSON.stringify(input, null, 2)}</pre> */}
+      <NodeParamField param={input} nodeId={nodeId} disabled={isConnected} />
+      {!input.hideHandle && (
+        <Handle
+          id={input.name}
+          isConnectable={!isConnected}
+          type="target"
+          position={Position.Left}
+          className={cn(
+            "!bg-muted-foreground !border-2 !border-background !-left-2 !w-3 !h-3",
+            ColorForHandle[input.type]
+          )}
+        />
+      )}
+    </div>
+  );
+};

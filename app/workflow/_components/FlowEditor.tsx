@@ -22,7 +22,6 @@ import NodeComponent from "./nodes/NodeComponent";
 import { AppNode } from "@/types/appNodes";
 import DeletableEdge from "./edges/DeletableEdge";
 import { TaskRegistry } from "@/lib/workflow/task/registry";
-import { LaunchBrowserTask } from "@/lib/workflow/task/LaunchBrowser";
 
 const nodeTypes = {
   FlowScrapeNode: NodeComponent,

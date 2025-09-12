@@ -1,7 +1,10 @@
-"use server"
+"use server";
 
 import prisma from "@/lib/prisma";
-import { createWorkflowSchema, createWorkflowSchemaType } from "@/schema/workflow";
+import {
+  createWorkflowSchema,
+  createWorkflowSchemaType,
+} from "@/schema/workflow";
 import { WorkflowStatus } from "@/types/workflow";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
@@ -10,39 +13,38 @@ import { Edge } from "@xyflow/react";
 import createFlowNode from "@/lib/workflow/createFlowNode";
 import { TaskType } from "@/types/task";
 
-export async function CreateWorkflow(
-    form: createWorkflowSchemaType
-) {
-    const { success, data } = createWorkflowSchema.safeParse(form)
-    if (!success) {
-        throw new Error("Invalid form data")
-    }
+export async function CreateWorkflow(form: createWorkflowSchemaType) {
+  const { success, data } = createWorkflowSchema.safeParse(form);
+  if (!success) {
+    throw new Error("Invalid form data");
+  }
 
-    const { userId } = await auth();
+  const { userId } = await auth();
 
-    if (!userId) {
-        redirect("/sign-in");
-    }
+  if (!userId) {
+    redirect("/sign-in");
+  }
 
-    const initialFlow: { nodes: AppNode[]; edges: Edge[] } = {
-        nodes: [],
-        edges: []
-    }
+  const initialFlow: { nodes: AppNode[]; edges: Edge[] } = {
+    nodes: [],
+    edges: [],
+  };
 
-    initialFlow.nodes.push(createFlowNode(TaskType.LAUNCH_BROWSER))
+  initialFlow.nodes.push(createFlowNode(TaskType.LAUNCH_BROWSER));
 
-    const result = await prisma.workflow.create({
-        data: {
-            userId,
-            status: WorkflowStatus.DRAFT,
-            definition:"{}",
-            ...data
-        }
-    })
-
-    if (!result) {
-        throw new Error("failed to create workflow")
-    }
-
-    redirect(`/workflow/editor/${result.id}`)
+  const result = await prisma.workflow.create({
+    data: {
+      userId,
+      status: WorkflowStatus.DRAFT,
+      definition: JSON.stringify({
+        nodes: initialFlow.nodes,
+        edges: initialFlow.edges,
+      }),
+      ...data,
+    },
+  });
+  if (!result) {
+    throw new Error("failed to create workflow in db");
+  }
+  return { success: true, id: result.id };
 }
